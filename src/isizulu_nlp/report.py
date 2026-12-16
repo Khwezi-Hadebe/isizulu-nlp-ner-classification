@@ -57,6 +57,15 @@ def summarise_errors(summary: ErrorSummary, examples: list[NerExample]) -> dict[
         "gold_prefixed": summary.gold_prefixed,
         "recall_prefixed": summary.recall_prefixed,
         "recall_bare": summary.recall_bare,
+        "recall_by_type": {
+            label: {
+                "prefixed": summary.recall(label, prefixed=True),
+                "bare": summary.recall(label, prefixed=False),
+                "prefixed_count": summary.gold_by_group[(label, True)],
+                "bare_count": summary.gold_by_group[(label, False)],
+            }
+            for label in TYPES
+        },
         "type_confusions": [
             {"gold": g, "predicted": p, "count": n}
             for (g, p), n in summary.type_confusions().most_common(8)
@@ -166,6 +175,20 @@ def render_markdown(results: dict[str, Any]) -> str:
         for key, run in ner.items():
             counts = run["errors"]["counts"]
             lines.append(f"| {key} | " + " | ".join(str(counts[t.value]) for t in ErrorType) + " |")
+        lines += [
+            "",
+            "### Recall on prefixed vs bare names, within each entity type",
+            "",
+            "| Model | Type | Prefixed (n) | Recall, prefixed | Bare (n) | Recall, bare | Gap |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
+        ]
+        for key, run in ner.items():
+            for label, row in run["errors"]["recall_by_type"].items():
+                gap = 100 * (row["bare"] - row["prefixed"])
+                lines.append(
+                    f"| {key} | {label} | {row['prefixed_count']} | {_pct(row['prefixed'])} "
+                    f"| {row['bare_count']} | {_pct(row['bare'])} | {gap:+.1f} |"
+                )
     disagreements = results.get("ner_disagreements")
     if disagreements:
         lines += [

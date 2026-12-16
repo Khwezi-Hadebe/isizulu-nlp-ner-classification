@@ -46,3 +46,15 @@ def test_recall_split_by_attached_prefix() -> None:
 def test_type_confusions_count_gold_and_predicted_types() -> None:
     summary = analyse([NerExample(TOKENS, GOLD, ["B-PER", "I-PER", "O", "B-PER", "B-ORG", "O"])])
     assert summary.type_confusions() == {("ORG", "PER"): 1, ("LOC", "ORG"): 1}
+
+
+def test_recall_by_type_separates_prefixed_and_bare_names() -> None:
+    tokens = ["uSibisi", "noThabo", "Zuma", "izolo", "ngoMashi"]
+    gold = ["B-PER", "B-PER", "B-PER", "B-DATE", "B-DATE"]
+    predicted = ["B-PER", "O", "B-PER", "O", "B-DATE"]
+    summary = analyse([NerExample(tokens, gold, predicted)])
+    assert summary.recall("PER", prefixed=True) == 0.5
+    assert summary.recall("PER", prefixed=False) == 1.0
+    assert summary.recall("DATE", prefixed=False) == 0.0
+    assert summary.recall("DATE") == 0.5
+    assert summary.recall() == 0.6

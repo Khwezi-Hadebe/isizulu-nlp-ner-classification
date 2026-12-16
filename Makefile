@@ -10,7 +10,7 @@ TEXT ?= UMongameli uCyril Ramaphosa uvakashele eThekwini ngoLwesibili.
 .PHONY: help setup info download profile smoke train-topic train-ner train report predict app test lint format clean
 
 help:  ## Show this help
-	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
+	@grep -E '^[a-z0-9-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
 
 setup:  ## Install Python 3.12 dependencies and create .env
 	uv sync --python 3.12
@@ -28,10 +28,10 @@ profile:  ## Print split sizes, label balance and attached-prefix share
 smoke:  ## Tiny end-to-end run (64 sentences, 1 epoch) to check the pipeline works
 	ISIZULU_OUTPUT_DIR=outputs/smoke EPOCHS=1 MAX_TRAIN_SAMPLES=64 uv run isizulu-nlp train topic --models xlmr
 
-train-topic:  ## LoRA fine-tune both models on SIB-200 topics (minutes on CPU)
+train-topic:  ## LoRA fine-tune both models on SIB-200 topics (about 30 minutes each on a laptop CPU)
 	uv run isizulu-nlp train topic
 
-train-ner:  ## LoRA fine-tune both models on MasakhaNER 2.0 (about an hour each on a laptop CPU)
+train-ner:  ## LoRA fine-tune both models on MasakhaNER 2.0 (about 75 minutes each on a laptop CPU)
 	uv run isizulu-nlp train ner
 
 train: train-topic train-ner  ## Train everything

@@ -1,9 +1,9 @@
 """Build a pre-trained encoder with a classification head and LoRA adapters.
 
 LoRA freezes the original weights and learns small low-rank updates to the attention
-projections. Here that means training about 0.5% of the parameters (1.5M of 279M), which makes it
-practical to fine-tune two 270M-parameter models on a laptop CPU, and the saved adapter is a
-few megabytes instead of a 1 GB checkpoint.
+projections. Here that means training 0.3% to 0.5% of the parameters (0.9M to 1.5M of 279M),
+so it is practical to fine-tune two 270M-parameter models on a laptop CPU, and the saved
+adapter is a few megabytes instead of a 1 GB checkpoint.
 """
 
 from __future__ import annotations

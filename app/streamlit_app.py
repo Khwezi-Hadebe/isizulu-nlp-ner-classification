@@ -127,7 +127,7 @@ def render_try_it(paths: Paths) -> None:
                 }
             ),
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
     else:
         st.info("No entities found in this text.")
@@ -142,7 +142,7 @@ def render_try_it(paths: Paths) -> None:
                 "probability": list(prediction.probabilities.values()),
             }
         )
-        st.altair_chart(topic_chart(chart_data, prediction.label), use_container_width=True)
+        st.altair_chart(topic_chart(chart_data, prediction.label), width="stretch")
 
 
 def topic_chart(data: pd.DataFrame, best: str) -> alt.Chart:
@@ -204,33 +204,34 @@ def render_results(results: dict[str, Any]) -> None:
             for key, run in ner.items()
             for label, scores in run["test"]["per_type"].items()
         ]
-        st.altair_chart(grouped_bar(pd.DataFrame(rows), "type", "f1"), use_container_width=True)
+        st.altair_chart(grouped_bar(pd.DataFrame(rows), "type", "f1"), width="stretch")
 
-        st.markdown("#### Recall on names with and without an attached prefix")
-        rows = []
-        for key, run in ner.items():
-            rows.append(
-                {
-                    "model": display_name(key),
-                    "key": key,
-                    "group": "prefixed (uSibisi)",
-                    "recall": run["errors"]["recall_prefixed"],
-                }
-            )
-            rows.append(
-                {
-                    "model": display_name(key),
-                    "key": key,
-                    "group": "bare (Sibisi)",
-                    "recall": run["errors"]["recall_bare"],
-                }
-            )
-        st.altair_chart(
-            grouped_bar(pd.DataFrame(rows), "group", "recall"), use_container_width=True
+        st.markdown("#### Recall on names with an attached prefix (uSibisi, eThekwini)")
+        st.caption(
+            "Compared within each entity type, because most dates are bare and most places "
+            "are prefixed. Bare-name recall for the same type is in the tooltip."
         )
+        rows = [
+            {
+                "model": display_name(key),
+                "key": key,
+                "type": label,
+                "recall": scores["prefixed"],
+                "bare recall": scores["bare"],
+            }
+            for key, run in ner.items()
+            for label, scores in run["errors"].get("recall_by_type", {}).items()
+        ]
+        if rows:
+            st.altair_chart(
+                grouped_bar(pd.DataFrame(rows), "type", "recall", extra_tooltip="bare recall"),
+                width="stretch",
+            )
 
 
-def grouped_bar(data: pd.DataFrame, category: str, value: str) -> alt.Chart:
+def grouped_bar(
+    data: pd.DataFrame, category: str, value: str, extra_tooltip: str | None = None
+) -> alt.Chart:
     keys = list(dict.fromkeys(data["key"]))
     chart: alt.Chart = (
         alt.Chart(data)
@@ -249,7 +250,8 @@ def grouped_bar(data: pd.DataFrame, category: str, value: str) -> alt.Chart:
                 ),
                 legend=alt.Legend(orient="top", title=None),
             ),
-            tooltip=["model", category, alt.Tooltip(f"{value}:Q", format=".1%")],
+            tooltip=["model", category, alt.Tooltip(f"{value}:Q", format=".1%")]
+            + ([alt.Tooltip(f"{extra_tooltip}:Q", format=".1%")] if extra_tooltip else []),
         )
         .properties(height=280)
         .configure_view(strokeWidth=0)
@@ -299,7 +301,7 @@ def render_errors(results: dict[str, Any]) -> None:
             )
             .drop(columns=["type"]),
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
     if errors["type_confusions"]:
         st.markdown("#### Most common type confusions")

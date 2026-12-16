@@ -19,6 +19,10 @@ import re
 # One to six lower-case letters, an optional hyphen, then an upper-case letter or digit.
 # Six letters covers the longest common prefix chains (e.g. "ngase", "ezase").
 _ATTACHED_PREFIX = re.compile(r"^([a-z]{1,6})-?(?=[A-Z0-9])")
+# At the start of a sentence the prefix itself is capitalised: "EBuhleni", "UMongameli".
+# Only a single vowel prefix is accepted here, so acronyms ("ANC") and names such as
+# "KwaZulu" or "McDonald" are not mistaken for prefixed words.
+_SENTENCE_INITIAL_PREFIX = re.compile(r"^([AEIOU])(?=[A-Z][a-z])")
 
 
 def attached_prefix(token: str) -> str | None:
@@ -28,11 +32,13 @@ def attached_prefix(token: str) -> str | None:
     'ne'
     >>> attached_prefix("i-Aegean")
     'i'
+    >>> attached_prefix("EBuhleni")
+    'e'
     >>> attached_prefix("Stellenbosch") is None
     True
     """
-    match = _ATTACHED_PREFIX.match(token)
-    return match.group(1) if match else None
+    match = _ATTACHED_PREFIX.match(token) or _SENTENCE_INITIAL_PREFIX.match(token)
+    return match.group(1).lower() if match else None
 
 
 def has_attached_prefix(token: str) -> bool:

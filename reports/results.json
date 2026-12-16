@@ -1,0 +1,1112 @@
+{
+  "ner": {
+    "afroxlmr": {
+      "config": {
+        "task": "ner",
+        "model_key": "afroxlmr",
+        "epochs": 3.0,
+        "learning_rate": 0.0005,
+        "batch_size": 16,
+        "max_length": 160,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.1,
+        "seed": 42,
+        "max_train_samples": null,
+        "model_id": "Davlan/afro-xlmr-base"
+      },
+      "train_examples": 5848,
+      "trainable_parameters": 891657,
+      "total_parameters": 278351634,
+      "train_seconds": 4693.1,
+      "dev": {
+        "loss": 0.1116304099559784,
+        "precision": 0.8091934084995663,
+        "recall": 0.8412984670874661,
+        "f1": 0.8249336870026525,
+        "runtime": 86.1874,
+        "samples_per_second": 9.7,
+        "steps_per_second": 0.313,
+        "epoch": 3.0
+      },
+      "test": {
+        "precision": 0.8629782833505688,
+        "recall": 0.8710855949895616,
+        "f1": 0.8670129870129871,
+        "per_type": {
+          "DATE": {
+            "precision": 0.825938566552901,
+            "recall": 0.7610062893081762,
+            "f1": 0.7921440261865794,
+            "support": 318
+          },
+          "LOC": {
+            "precision": 0.8406593406593407,
+            "recall": 0.9080118694362018,
+            "f1": 0.8730385164051355,
+            "support": 337
+          },
+          "ORG": {
+            "precision": 0.7487437185929648,
+            "recall": 0.7989276139410187,
+            "f1": 0.7730220492866408,
+            "support": 373
+          },
+          "PER": {
+            "precision": 0.9362912400455062,
+            "recall": 0.9268018018018018,
+            "f1": 0.9315223542727789,
+            "support": 888
+          }
+        }
+      },
+      "errors": {
+        "gold_entities": 1919,
+        "correct": 1676,
+        "counts": {
+          "type": 57,
+          "boundary": 106,
+          "both": 9,
+          "missed": 71,
+          "spurious": 147
+        },
+        "gold_prefixed": 1066,
+        "recall_prefixed": 0.8818011257035647,
+        "recall_bare": 0.8628370457209847,
+        "recall_by_type": {
+          "PER": {
+            "prefixed": 0.9259259259259259,
+            "bare": 0.9396551724137931,
+            "prefixed_count": 540,
+            "bare_count": 348
+          },
+          "ORG": {
+            "prefixed": 0.7463414634146341,
+            "bare": 0.8630952380952381,
+            "prefixed_count": 205,
+            "bare_count": 168
+          },
+          "LOC": {
+            "prefixed": 0.8927038626609443,
+            "bare": 0.9423076923076923,
+            "prefixed_count": 233,
+            "bare_count": 104
+          },
+          "DATE": {
+            "prefixed": 0.8977272727272727,
+            "bare": 0.7124463519313304,
+            "prefixed_count": 88,
+            "bare_count": 233
+          }
+        },
+        "type_confusions": [
+          {
+            "gold": "ORG",
+            "predicted": "LOC",
+            "count": 17
+          },
+          {
+            "gold": "LOC",
+            "predicted": "ORG",
+            "count": 15
+          },
+          {
+            "gold": "PER",
+            "predicted": "LOC",
+            "count": 11
+          },
+          {
+            "gold": "ORG",
+            "predicted": "PER",
+            "count": 10
+          },
+          {
+            "gold": "PER",
+            "predicted": "ORG",
+            "count": 8
+          },
+          {
+            "gold": "LOC",
+            "predicted": "PER",
+            "count": 2
+          },
+          {
+            "gold": "DATE",
+            "predicted": "ORG",
+            "count": 1
+          },
+          {
+            "gold": "LOC",
+            "predicted": "DATE",
+            "count": 1
+          }
+        ],
+        "examples": {
+          "type": [
+            {
+              "type": "type",
+              "sentence": "EBuhleni baholwa yiNkosi Mduduzi \" Nyazilwezulu \" Shembe , eThembezinhle baholwa iNkosi Phinda Shembe , emuva kokuba kukhothame iNkosi Vela \" Misebeyelanga \" Shembe .",
+              "gold": "EBuhleni",
+              "gold_label": "ORG",
+              "predicted": "EBuhleni",
+              "predicted_label": "LOC",
+              "prefixed": true
+            },
+            {
+              "type": "type",
+              "sentence": "EBuhleni baholwa yiNkosi Mduduzi \" Nyazilwezulu \" Shembe , eThembezinhle baholwa iNkosi Phinda Shembe , emuva kokuba kukhothame iNkosi Vela \" Misebeyelanga \" Shembe .",
+              "gold": "eThembezinhle",
+              "gold_label": "ORG",
+              "predicted": "eThembezinhle",
+              "predicted_label": "LOC",
+              "prefixed": true
+            },
+            {
+              "type": "type",
+              "sentence": "Isolezwe likhuluma nommeli waseThembezinhle uMnuz Trevor Nkosi , uthe bebenolwazi lokuthi icala lizoba khona izolo njengoba kwakubhalwe kanjalo kwi - website yoMthethosisekelo kodwa kwangenzeka lokho ngenxa yokuba matasa kwamajaji namanye amacala .",
+              "gold": "waseThembezinhle",
+              "gold_label": "ORG",
+              "predicted": "waseThembezinhle",
+              "predicted_label": "LOC",
+              "prefixed": true
+            },
+            {
+              "type": "type",
+              "sentence": "I - SACP yeseka uKhongolose empini yokulwa nenkohlakalo",
+              "gold": "uKhongolose",
+              "gold_label": "ORG",
+              "predicted": "uKhongolose",
+              "predicted_label": "PER",
+              "prefixed": true
+            },
+            {
+              "type": "type",
+              "sentence": "Ithe iyaweseka uKhongolose empini yawo elwa nenkohlakalo yanxenxa amalungu amadlela ndawonye nomphakathi wonkana ukuba benze okufanayo .",
+              "gold": "uKhongolose",
+              "gold_label": "ORG",
+              "predicted": "uKhongolose",
+              "predicted_label": "PER",
+              "prefixed": true
+            },
+            {
+              "type": "type",
+              "sentence": "Ekhuluma emcimbini wokugubha uSuku lweNtsha obuseMgungundlovu izolo , uRamaphosa utshele intsha yakuleli ukuba ilandele ezinyathelweni zentsha yango - 1976 , ilwele ikusasa layo .",
+              "gold": "uSuku lweNtsha",
+              "gold_label": "DATE",
+              "predicted": "uSuku lweNtsha",
+              "predicted_label": "ORG",
+              "prefixed": true
+            }
+          ],
+          "boundary": [
+            {
+              "type": "boundary",
+              "sentence": "Ngokwamaphepha abonwe yileli phephandaba , ayalela ukuba abamangalelwa bafake amaphepha aphikisayo mhla ka - 14 May bese zombili izinhlangothi zifike enkantolo ngomhla ka - 26 kuyo ephezulu , kuzoqulwa .",
+              "gold": "14 May",
+              "gold_label": "DATE",
+              "predicted": "mhla ka - 14 May",
+              "predicted_label": "DATE",
+              "prefixed": false
+            },
+            {
+              "type": "boundary",
+              "sentence": "Ngokwamaphepha abonwe yileli phephandaba , ayalela ukuba abamangalelwa bafake amaphepha aphikisayo mhla ka - 14 May bese zombili izinhlangothi zifike enkantolo ngomhla ka - 26 kuyo ephezulu , kuzoqulwa .",
+              "gold": "ngomhla ka - 26 kuyo ephezulu",
+              "gold_label": "DATE",
+              "predicted": "ngomhla ka - 26",
+              "predicted_label": "DATE",
+              "prefixed": false
+            },
+            {
+              "type": "boundary",
+              "sentence": "Bekumele avele enkantolo yeMantshi ePitoli namhlanje , kodwa kuthiwa amaphoyisa athe udaba lwakhe seluyiswe enkantolo yeMantshi eRandfontein .",
+              "gold": "enkantolo yeMantshi",
+              "gold_label": "ORG",
+              "predicted": "yeMantshi",
+              "predicted_label": "ORG",
+              "prefixed": false
+            },
+            {
+              "type": "boundary",
+              "sentence": "Bekumele avele enkantolo yeMantshi ePitoli namhlanje , kodwa kuthiwa amaphoyisa athe udaba lwakhe seluyiswe enkantolo yeMantshi eRandfontein .",
+              "gold": "enkantolo yeMantshi",
+              "gold_label": "ORG",
+              "predicted": "yeMantshi",
+              "predicted_label": "ORG",
+              "prefixed": false
+            },
+            {
+              "type": "boundary",
+              "sentence": "INCWADI ebhalwe yiBambabukhosi elisanda kukhothama iNdlovukazi uMantfombi Shiyiwe Mantfombi Dlamini Zulu isicacisile ngokuqokwa kukaMntwana uMisuzulu Zulu njengeSilo esizolandela .",
+              "gold": "kukaMntwana uMisuzulu Zulu",
+              "gold_label": "PER",
+              "predicted": "uMisuzulu Zulu",
+              "predicted_label": "PER",
+              "prefixed": true
+            },
+            {
+              "type": "boundary",
+              "sentence": "UMisuzulu ( 46 ) uyindodana yokuqala yeMbube uGoodwill Zwelithini neNdlovukazi .",
+              "gold": "uGoodwill Zwelithini",
+              "gold_label": "PER",
+              "predicted": "uGoodwill Zwelithini neNdlovukazi",
+              "predicted_label": "PER",
+              "prefixed": true
+            }
+          ],
+          "both": [
+            {
+              "type": "both",
+              "sentence": "IMeya yeTheku ingenelela enkingeni yombhikisho",
+              "gold": "yeTheku",
+              "gold_label": "LOC",
+              "predicted": "IMeya yeTheku",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "both",
+              "sentence": "IMEYA yeTheku ithembise ukuyisukumela ngokushesha inkinga yomphakathi waseReservoir Hills onqume ukuvala imigwaqo izolo ekuseni , ubhikishela ukunganakwa kwezindlu ohlala kuzo ezacekelwa phansi wumlilo .",
+              "gold": "yeTheku",
+              "gold_label": "LOC",
+              "predicted": "IMEYA yeTheku",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "both",
+              "sentence": "Icala lasuka Nkantolo eNkulu eThekwini , laya kweNkulu yaseMgungundlovu , ladlulswa layiswa eNkantolo yokuDluliswa kwamaCala eBloemfontein .",
+              "gold": "yaseMgungundlovu",
+              "gold_label": "LOC",
+              "predicted": "kweNkulu yaseMgungundlovu",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "both",
+              "sentence": "Umsolwa bekulindeleke ukuba avele enkantolo yasePhungashe namhlanje ( izolo ) , \" kusho uCol Mbele .",
+              "gold": "enkantolo yasePhungashe",
+              "gold_label": "LOC",
+              "predicted": "yasePhungashe",
+              "predicted_label": "ORG",
+              "prefixed": false
+            },
+            {
+              "type": "both",
+              "sentence": "KUMINZE iphoyisa likaMasipala weTheku ngesikhathi beyodoba olwandle iWestbrook ngasoThongathi izolo ekuseni .",
+              "gold": "weTheku",
+              "gold_label": "LOC",
+              "predicted": "likaMasipala weTheku",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "both",
+              "sentence": "Ukungena kwalesi sifundazwe ngaphansi kwesivuvu sesithathu sobhubhane nokufakwa kwezwe ngaphansi kwesigaba sesithathu somvalelandlini , kubhuntshise izinhlelo zezinkumbi zabalandeli bakaMagashule zokuyomeseka ngaphandle kweNkantolo eNkulu yaseJohannesburg namhlanje .",
+              "gold": "yaseJohannesburg",
+              "gold_label": "LOC",
+              "predicted": "kweNkantolo eNkulu yaseJohannesburg",
+              "predicted_label": "ORG",
+              "prefixed": true
+            }
+          ],
+          "missed": [
+            {
+              "type": "missed",
+              "sentence": "INKANTOLO yoMthethosisekelo kulindeleke ukuba ikhiphe usuku ezothula ngalo isinqumo ngombango wobuholi ebandleni lamaNazaretha njengoba izolo icala lingazange libe khona .",
+              "gold": "lamaNazaretha",
+              "gold_label": "ORG",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": true
+            },
+            {
+              "type": "missed",
+              "sentence": "INKANTOLO yoMthethosisekelo kulindeleke ukuba ikhiphe usuku ezothula ngalo isinqumo ngombango wobuholi ebandleni lamaNazaretha njengoba izolo icala lingazange libe khona .",
+              "gold": "izolo",
+              "gold_label": "DATE",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": false
+            },
+            {
+              "type": "missed",
+              "sentence": "Leli cala liphakathi kwabaseThembezinhle nabaseBuhleni .",
+              "gold": "nabaseBuhleni",
+              "gold_label": "ORG",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": true
+            },
+            {
+              "type": "missed",
+              "sentence": "UDuduzane Zuma wothe iSilo uMisuzulu",
+              "gold": "uMisuzulu",
+              "gold_label": "PER",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": true
+            },
+            {
+              "type": "missed",
+              "sentence": "Izolo bekungolunye usuku olumatasa eSilweni njengoba izivakashi ezahlukene beziphuma zingena esigodlweni .",
+              "gold": "Izolo",
+              "gold_label": "DATE",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": false
+            },
+            {
+              "type": "missed",
+              "sentence": "Izolo umasipala ukuqinisekisile ukuthi uNgcobo uxoshiwe njengoba etholwe necala lokungenzi kahle emsebenzini ngenxa yokuhluleka ukubika icala elenziwa wumsebenzi owakhokhela usomabhizinisi imali engu - R140 000 kungafanele .",
+              "gold": "Izolo",
+              "gold_label": "DATE",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": false
+            }
+          ],
+          "spurious": [
+            {
+              "type": "spurious",
+              "sentence": "Isolezwe likhuluma nommeli waseThembezinhle uMnuz Trevor Nkosi , uthe bebenolwazi lokuthi icala lizoba khona izolo njengoba kwakubhalwe kanjalo kwi - website yoMthethosisekelo kodwa kwangenzeka lokho ngenxa yokuba matasa kwamajaji namanye amacala .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "yoMthethosisekelo",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "spurious",
+              "sentence": "Icala lasuka Nkantolo eNkulu eThekwini , laya kweNkulu yaseMgungundlovu , ladlulswa layiswa eNkantolo yokuDluliswa kwamaCala eBloemfontein .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "eNkulu",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "spurious",
+              "sentence": "Icala lasuka Nkantolo eNkulu eThekwini , laya kweNkulu yaseMgungundlovu , ladlulswa layiswa eNkantolo yokuDluliswa kwamaCala eBloemfontein .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "eNkantolo yokuDluliswa kwamaCala",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "spurious",
+              "sentence": "Esitatimendeni esithumele ngemva komhlangano we - ANC , i - SACP income isinqumo sikaKhongolose sokumisa abagoloze ukushenxa ezikhundleni yathi yisinyathelo esihle ekulweni nenkohlakalo .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "sikaKhongolose",
+              "predicted_label": "PER",
+              "prefixed": true
+            },
+            {
+              "type": "spurious",
+              "sentence": "AmaKhomanisi anombono ofanayo nowe - ANC efuna kuqiniswe ubudlelwano namaxhama ezokuxhumana nezwe iCuba .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "AmaKhomanisi",
+              "predicted_label": "ORG",
+              "prefixed": false
+            },
+            {
+              "type": "spurious",
+              "sentence": "Muva nje uhlangothi oluholwa yilungu lePhalemende , uMnuz Emmam Mansoor noMnuz Vikizitha Mlotshwa onguSihlalo waKwaZulu - Natal , selufake amaphepha eNkantolo eNkulu eMgungundlovu lufuna inkantolo ihlawulise futhi ishushise abaholi beqembu abaqhubeka nomsebenzi phezu kokuba kunesinqumo sesikhashana , esithi ingasebenzi indaba",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "eNkantolo eNkulu",
+              "predicted_label": "ORG",
+              "prefixed": true
+            }
+          ]
+        }
+      }
+    },
+    "xlmr": {
+      "config": {
+        "task": "ner",
+        "model_key": "xlmr",
+        "epochs": 3.0,
+        "learning_rate": 0.0005,
+        "batch_size": 16,
+        "max_length": 160,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.1,
+        "seed": 42,
+        "max_train_samples": null,
+        "model_id": "FacebookAI/xlm-roberta-base"
+      },
+      "train_examples": 5848,
+      "trainable_parameters": 891657,
+      "total_parameters": 278351634,
+      "train_seconds": 4252.7,
+      "dev": {
+        "loss": 0.17550206184387207,
+        "precision": 0.717687074829932,
+        "recall": 0.7610459873760145,
+        "f1": 0.7387308533916849,
+        "runtime": 74.4237,
+        "samples_per_second": 11.233,
+        "steps_per_second": 0.363,
+        "epoch": 3.0
+      },
+      "test": {
+        "precision": 0.7383548067393458,
+        "recall": 0.7776617954070981,
+        "f1": 0.7574987290289782,
+        "per_type": {
+          "DATE": {
+            "precision": 0.7972350230414746,
+            "recall": 0.5440251572327044,
+            "f1": 0.6467289719626168,
+            "support": 318
+          },
+          "LOC": {
+            "precision": 0.6875,
+            "recall": 0.8160237388724035,
+            "f1": 0.7462686567164178,
+            "support": 337
+          },
+          "ORG": {
+            "precision": 0.5606060606060606,
+            "recall": 0.6943699731903485,
+            "f1": 0.6203592814371257,
+            "support": 373
+          },
+          "PER": {
+            "precision": 0.8338658146964856,
+            "recall": 0.8817567567567568,
+            "f1": 0.8571428571428572,
+            "support": 888
+          }
+        }
+      },
+      "errors": {
+        "gold_entities": 1919,
+        "correct": 1508,
+        "counts": {
+          "type": 108,
+          "boundary": 146,
+          "both": 20,
+          "missed": 137,
+          "spurious": 289
+        },
+        "gold_prefixed": 1066,
+        "recall_prefixed": 0.8133208255159474,
+        "recall_bare": 0.7514654161781946,
+        "recall_by_type": {
+          "PER": {
+            "prefixed": 0.8851851851851852,
+            "bare": 0.8936781609195402,
+            "prefixed_count": 540,
+            "bare_count": 348
+          },
+          "ORG": {
+            "prefixed": 0.6097560975609756,
+            "bare": 0.8154761904761905,
+            "prefixed_count": 205,
+            "bare_count": 168
+          },
+          "LOC": {
+            "prefixed": 0.7939914163090128,
+            "bare": 0.8846153846153846,
+            "prefixed_count": 233,
+            "bare_count": 104
+          },
+          "DATE": {
+            "prefixed": 0.8977272727272727,
+            "bare": 0.4334763948497854,
+            "prefixed_count": 88,
+            "bare_count": 233
+          }
+        },
+        "type_confusions": [
+          {
+            "gold": "PER",
+            "predicted": "ORG",
+            "count": 33
+          },
+          {
+            "gold": "LOC",
+            "predicted": "ORG",
+            "count": 26
+          },
+          {
+            "gold": "ORG",
+            "predicted": "PER",
+            "count": 22
+          },
+          {
+            "gold": "ORG",
+            "predicted": "LOC",
+            "count": 20
+          },
+          {
+            "gold": "PER",
+            "predicted": "LOC",
+            "count": 15
+          },
+          {
+            "gold": "LOC",
+            "predicted": "PER",
+            "count": 4
+          },
+          {
+            "gold": "DATE",
+            "predicted": "PER",
+            "count": 2
+          },
+          {
+            "gold": "DATE",
+            "predicted": "LOC",
+            "count": 2
+          }
+        ],
+        "examples": {
+          "type": [
+            {
+              "type": "type",
+              "sentence": "Amajaji azomemezela usuku lwesinqumo kwelakaShembe",
+              "gold": "kwelakaShembe",
+              "gold_label": "PER",
+              "predicted": "kwelakaShembe",
+              "predicted_label": "ORG",
+              "prefixed": false
+            },
+            {
+              "type": "type",
+              "sentence": "INKANTOLO yoMthethosisekelo kulindeleke ukuba ikhiphe usuku ezothula ngalo isinqumo ngombango wobuholi ebandleni lamaNazaretha njengoba izolo icala lingazange libe khona .",
+              "gold": "lamaNazaretha",
+              "gold_label": "ORG",
+              "predicted": "lamaNazaretha",
+              "predicted_label": "LOC",
+              "prefixed": true
+            },
+            {
+              "type": "type",
+              "sentence": "Leli cala liphakathi kwabaseThembezinhle nabaseBuhleni .",
+              "gold": "kwabaseThembezinhle",
+              "gold_label": "ORG",
+              "predicted": "kwabaseThembezinhle",
+              "predicted_label": "LOC",
+              "prefixed": false
+            },
+            {
+              "type": "type",
+              "sentence": "EBuhleni baholwa yiNkosi Mduduzi \" Nyazilwezulu \" Shembe , eThembezinhle baholwa iNkosi Phinda Shembe , emuva kokuba kukhothame iNkosi Vela \" Misebeyelanga \" Shembe .",
+              "gold": "EBuhleni",
+              "gold_label": "ORG",
+              "predicted": "EBuhleni",
+              "predicted_label": "LOC",
+              "prefixed": true
+            },
+            {
+              "type": "type",
+              "sentence": "EBuhleni baholwa yiNkosi Mduduzi \" Nyazilwezulu \" Shembe , eThembezinhle baholwa iNkosi Phinda Shembe , emuva kokuba kukhothame iNkosi Vela \" Misebeyelanga \" Shembe .",
+              "gold": "eThembezinhle",
+              "gold_label": "ORG",
+              "predicted": "eThembezinhle",
+              "predicted_label": "LOC",
+              "prefixed": true
+            },
+            {
+              "type": "type",
+              "sentence": "Isolezwe likhuluma nommeli waseThembezinhle uMnuz Trevor Nkosi , uthe bebenolwazi lokuthi icala lizoba khona izolo njengoba kwakubhalwe kanjalo kwi - website yoMthethosisekelo kodwa kwangenzeka lokho ngenxa yokuba matasa kwamajaji namanye amacala .",
+              "gold": "waseThembezinhle",
+              "gold_label": "ORG",
+              "predicted": "waseThembezinhle",
+              "predicted_label": "LOC",
+              "prefixed": true
+            }
+          ],
+          "boundary": [
+            {
+              "type": "boundary",
+              "sentence": "Umbango wasuka emuva kokukhothama kweNkosi uVimbeni Shembe uThingolwenkosazana .",
+              "gold": "uVimbeni Shembe uThingolwenkosazana",
+              "gold_label": "PER",
+              "predicted": "uVimbeni Shembe",
+              "predicted_label": "PER",
+              "prefixed": true
+            },
+            {
+              "type": "boundary",
+              "sentence": "Ngokwamaphepha abonwe yileli phephandaba , ayalela ukuba abamangalelwa bafake amaphepha aphikisayo mhla ka - 14 May bese zombili izinhlangothi zifike enkantolo ngomhla ka - 26 kuyo ephezulu , kuzoqulwa .",
+              "gold": "ngomhla ka - 26 kuyo ephezulu",
+              "gold_label": "DATE",
+              "predicted": "26",
+              "predicted_label": "DATE",
+              "prefixed": false
+            },
+            {
+              "type": "boundary",
+              "sentence": "Bekumele avele enkantolo yeMantshi ePitoli namhlanje , kodwa kuthiwa amaphoyisa athe udaba lwakhe seluyiswe enkantolo yeMantshi eRandfontein .",
+              "gold": "enkantolo yeMantshi",
+              "gold_label": "ORG",
+              "predicted": "yeMantshi",
+              "predicted_label": "ORG",
+              "prefixed": false
+            },
+            {
+              "type": "boundary",
+              "sentence": "Bekumele avele enkantolo yeMantshi ePitoli namhlanje , kodwa kuthiwa amaphoyisa athe udaba lwakhe seluyiswe enkantolo yeMantshi eRandfontein .",
+              "gold": "enkantolo yeMantshi",
+              "gold_label": "ORG",
+              "predicted": "yeMantshi",
+              "predicted_label": "ORG",
+              "prefixed": false
+            },
+            {
+              "type": "boundary",
+              "sentence": "Okhulumela amaphoyisa eGoli uCaptain Mavela Masondo uveze ukuthi lowesifazane uzivumele yena ukuthi ubehubhuza amanga ekhasini lakhe kuFacebook ngesikhathi ebhala ngokuthunjwa kudunwa imoto yakhe .",
+              "gold": "Mavela Masondo",
+              "gold_label": "PER",
+              "predicted": "uCaptain Mavela Masondo",
+              "predicted_label": "PER",
+              "prefixed": false
+            },
+            {
+              "type": "boundary",
+              "sentence": "INCWADI ebhalwe yiBambabukhosi elisanda kukhothama iNdlovukazi uMantfombi Shiyiwe Mantfombi Dlamini Zulu isicacisile ngokuqokwa kukaMntwana uMisuzulu Zulu njengeSilo esizolandela .",
+              "gold": "kukaMntwana uMisuzulu Zulu",
+              "gold_label": "PER",
+              "predicted": "kukaMntwana",
+              "predicted_label": "PER",
+              "prefixed": true
+            }
+          ],
+          "both": [
+            {
+              "type": "both",
+              "sentence": "IMeya yeTheku ingenelela enkingeni yombhikisho",
+              "gold": "yeTheku",
+              "gold_label": "LOC",
+              "predicted": "IMeya yeTheku",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "both",
+              "sentence": "IMEYA yeTheku ithembise ukuyisukumela ngokushesha inkinga yomphakathi waseReservoir Hills onqume ukuvala imigwaqo izolo ekuseni , ubhikishela ukunganakwa kwezindlu ohlala kuzo ezacekelwa phansi wumlilo .",
+              "gold": "yeTheku",
+              "gold_label": "LOC",
+              "predicted": "IMEYA yeTheku",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "both",
+              "sentence": "Lo mholi akahlangabezananga nomnqamulajuqu wezinsuku ezingu - 30 ayebekelwe wona nabanye abanamacala ezinkantoloLeli qembu liveze nokuthi liyayeseka iKhomishana kaZondo , ephenya ngezinsolo zokulawulwa koMbuso yidlanzana .",
+              "gold": "kaZondo",
+              "gold_label": "PER",
+              "predicted": "iKhomishana kaZondo",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "both",
+              "sentence": "Incwadi yalesi sigungu , esayinwe mhlaka 12 Juni nonyaka , engamakhasi angu - 52 , iveze ukuthi isinqumo ngaleli cala ukuthi uNgcobo ulahlwa icala , ukuxoshwa yisona sodwa isigwebo esimfanele ngakho - ke bayamxosha kuMasipala waseThekwini .",
+              "gold": "kuMasipala waseThekwini",
+              "gold_label": "ORG",
+              "predicted": "kuMasipala",
+              "predicted_label": "PER",
+              "prefixed": true
+            },
+            {
+              "type": "both",
+              "sentence": "Icala beliqulwa ngo - Ephreli noMeyi .",
+              "gold": "Ephreli noMeyi",
+              "gold_label": "DATE",
+              "predicted": "Ephreli",
+              "predicted_label": "LOC",
+              "prefixed": false
+            },
+            {
+              "type": "both",
+              "sentence": "Ubephelezelwa nguNgqongqoshe wezokuThutha , ukuPhepha nokuXhumana koMphakathi , uNkk Peggy Nkonyeni noKhomishana wamaPhoyisa esifundazweni uLieutenant General Nhlanhla Mkhwanazi .",
+              "gold": "wezokuThutha , ukuPhepha nokuXhumana koMphakathi",
+              "gold_label": "ORG",
+              "predicted": "ukuPhepha",
+              "predicted_label": "PER",
+              "prefixed": true
+            }
+          ],
+          "missed": [
+            {
+              "type": "missed",
+              "sentence": "INKANTOLO yoMthethosisekelo kulindeleke ukuba ikhiphe usuku ezothula ngalo isinqumo ngombango wobuholi ebandleni lamaNazaretha njengoba izolo icala lingazange libe khona .",
+              "gold": "izolo",
+              "gold_label": "DATE",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": false
+            },
+            {
+              "type": "missed",
+              "sentence": "Isolezwe likhuluma nommeli waseThembezinhle uMnuz Trevor Nkosi , uthe bebenolwazi lokuthi icala lizoba khona izolo njengoba kwakubhalwe kanjalo kwi - website yoMthethosisekelo kodwa kwangenzeka lokho ngenxa yokuba matasa kwamajaji namanye amacala .",
+              "gold": "Isolezwe",
+              "gold_label": "ORG",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": false
+            },
+            {
+              "type": "missed",
+              "sentence": "Isolezwe likhuluma nommeli waseThembezinhle uMnuz Trevor Nkosi , uthe bebenolwazi lokuthi icala lizoba khona izolo njengoba kwakubhalwe kanjalo kwi - website yoMthethosisekelo kodwa kwangenzeka lokho ngenxa yokuba matasa kwamajaji namanye amacala .",
+              "gold": "izolo",
+              "gold_label": "DATE",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": false
+            },
+            {
+              "type": "missed",
+              "sentence": "\" Icala belingekho ohlwini lwamacala namhlanje , kwakufakwe ukuthi lizoba khona namhlanje kwi - website yenkantolo kodwa kwabuye kwasuswa lokho .",
+              "gold": "namhlanje",
+              "gold_label": "DATE",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": false
+            },
+            {
+              "type": "missed",
+              "sentence": "\" Icala belingekho ohlwini lwamacala namhlanje , kwakufakwe ukuthi lizoba khona namhlanje kwi - website yenkantolo kodwa kwabuye kwasuswa lokho .",
+              "gold": "namhlanje",
+              "gold_label": "DATE",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": false
+            },
+            {
+              "type": "missed",
+              "sentence": "Ummeli uMnuz Zwelabantu Buthelezi waba nobufakazi obuqinile bokuthi umholi ofanele yiMisebeyelanga ngoba wasebenzisa incwadi eyasayinwa wuThingolwenkosazana .",
+              "gold": "yiMisebeyelanga",
+              "gold_label": "PER",
+              "predicted": "",
+              "predicted_label": null,
+              "prefixed": true
+            }
+          ],
+          "spurious": [
+            {
+              "type": "spurious",
+              "sentence": "Isolezwe likhuluma nommeli waseThembezinhle uMnuz Trevor Nkosi , uthe bebenolwazi lokuthi icala lizoba khona izolo njengoba kwakubhalwe kanjalo kwi - website yoMthethosisekelo kodwa kwangenzeka lokho ngenxa yokuba matasa kwamajaji namanye amacala .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "yoMthethosisekelo",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "spurious",
+              "sentence": "Icala lasuka Nkantolo eNkulu eThekwini , laya kweNkulu yaseMgungundlovu , ladlulswa layiswa eNkantolo yokuDluliswa kwamaCala eBloemfontein .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "Nkantolo",
+              "predicted_label": "ORG",
+              "prefixed": false
+            },
+            {
+              "type": "spurious",
+              "sentence": "Icala lasuka Nkantolo eNkulu eThekwini , laya kweNkulu yaseMgungundlovu , ladlulswa layiswa eNkantolo yokuDluliswa kwamaCala eBloemfontein .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "eNkulu",
+              "predicted_label": "LOC",
+              "prefixed": true
+            },
+            {
+              "type": "spurious",
+              "sentence": "Icala lasuka Nkantolo eNkulu eThekwini , laya kweNkulu yaseMgungundlovu , ladlulswa layiswa eNkantolo yokuDluliswa kwamaCala eBloemfontein .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "kweNkulu",
+              "predicted_label": "ORG",
+              "prefixed": true
+            },
+            {
+              "type": "spurious",
+              "sentence": "Icala lasuka Nkantolo eNkulu eThekwini , laya kweNkulu yaseMgungundlovu , ladlulswa layiswa eNkantolo yokuDluliswa kwamaCala eBloemfontein .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "eNkantolo",
+              "predicted_label": "LOC",
+              "prefixed": true
+            },
+            {
+              "type": "spurious",
+              "sentence": "Icala lasuka Nkantolo eNkulu eThekwini , laya kweNkulu yaseMgungundlovu , ladlulswa layiswa eNkantolo yokuDluliswa kwamaCala eBloemfontein .",
+              "gold": "",
+              "gold_label": null,
+              "predicted": "kwamaCala",
+              "predicted_label": "ORG",
+              "prefixed": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "topic": {
+    "afroxlmr": {
+      "config": {
+        "task": "topic",
+        "model_key": "afroxlmr",
+        "epochs": 10.0,
+        "learning_rate": 0.0005,
+        "batch_size": 16,
+        "max_length": 160,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.1,
+        "seed": 42,
+        "max_train_samples": null,
+        "model_id": "Davlan/afro-xlmr-base"
+      },
+      "train_examples": 701,
+      "trainable_parameters": 1480711,
+      "total_parameters": 279529742,
+      "train_seconds": 2017.6,
+      "dev": {
+        "loss": 0.9719955921173096,
+        "accuracy": 0.7575757575757576,
+        "macro_f1": 0.7409590350175109,
+        "runtime": 12.203,
+        "samples_per_second": 8.113,
+        "steps_per_second": 0.328,
+        "epoch": 10.0
+      },
+      "test": {
+        "accuracy": 0.8382352941176471,
+        "macro_f1": 0.8288344870111788,
+        "per_class_f1": {
+          "entertainment": 0.6875,
+          "geography": 0.9444444444444444,
+          "health": 0.761904761904762,
+          "politics": 0.9333333333333333,
+          "science/technology": 0.8703703703703703,
+          "sports": 0.8148148148148148,
+          "travel": 0.7894736842105262
+        }
+      },
+      "confusions": [
+        {
+          "gold": "science/technology",
+          "predicted": "travel",
+          "count": 3
+        },
+        {
+          "gold": "travel",
+          "predicted": "science/technology",
+          "count": 3
+        },
+        {
+          "gold": "health",
+          "predicted": "science/technology",
+          "count": 3
+        },
+        {
+          "gold": "health",
+          "predicted": "sports",
+          "count": 3
+        },
+        {
+          "gold": "entertainment",
+          "predicted": "science/technology",
+          "count": 3
+        },
+        {
+          "gold": "entertainment",
+          "predicted": "sports",
+          "count": 3
+        },
+        {
+          "gold": "travel",
+          "predicted": "politics",
+          "count": 2
+        },
+        {
+          "gold": "travel",
+          "predicted": "health",
+          "count": 2
+        }
+      ]
+    },
+    "xlmr": {
+      "config": {
+        "task": "topic",
+        "model_key": "xlmr",
+        "epochs": 10.0,
+        "learning_rate": 0.0005,
+        "batch_size": 16,
+        "max_length": 160,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.1,
+        "seed": 42,
+        "max_train_samples": null,
+        "model_id": "FacebookAI/xlm-roberta-base"
+      },
+      "train_examples": 701,
+      "trainable_parameters": 1480711,
+      "total_parameters": 279529742,
+      "train_seconds": 1816.9,
+      "dev": {
+        "loss": 1.356652021408081,
+        "accuracy": 0.5252525252525253,
+        "macro_f1": 0.4815072912633888,
+        "runtime": 11.0592,
+        "samples_per_second": 8.952,
+        "steps_per_second": 0.362,
+        "epoch": 10.0
+      },
+      "test": {
+        "accuracy": 0.5441176470588235,
+        "macro_f1": 0.500459423219317,
+        "per_class_f1": {
+          "entertainment": 0.20689655172413793,
+          "geography": 0.6,
+          "health": 0.24242424242424246,
+          "politics": 0.7457627118644068,
+          "science/technology": 0.6017699115044248,
+          "sports": 0.6122448979591836,
+          "travel": 0.49411764705882355
+        }
+      },
+      "confusions": [
+        {
+          "gold": "travel",
+          "predicted": "science/technology",
+          "count": 12
+        },
+        {
+          "gold": "science/technology",
+          "predicted": "travel",
+          "count": 7
+        },
+        {
+          "gold": "entertainment",
+          "predicted": "travel",
+          "count": 6
+        },
+        {
+          "gold": "travel",
+          "predicted": "geography",
+          "count": 5
+        },
+        {
+          "gold": "health",
+          "predicted": "science/technology",
+          "count": 5
+        },
+        {
+          "gold": "sports",
+          "predicted": "travel",
+          "count": 4
+        },
+        {
+          "gold": "health",
+          "predicted": "sports",
+          "count": 4
+        },
+        {
+          "gold": "health",
+          "predicted": "politics",
+          "count": 4
+        }
+      ]
+    }
+  },
+  "ner_disagreements": {
+    "only_afroxlmr": 235,
+    "only_xlmr": 67,
+    "only_afroxlmr_examples": [
+      {
+        "entity": "kwelakaShembe",
+        "label": "PER",
+        "sentence": "Amajaji azomemezela usuku lwesinqumo kwelakaShembe"
+      },
+      {
+        "entity": "kwabaseThembezinhle",
+        "label": "ORG",
+        "sentence": "Leli cala liphakathi kwabaseThembezinhle nabaseBuhleni ."
+      },
+      {
+        "entity": "Isolezwe",
+        "label": "ORG",
+        "sentence": "Isolezwe likhuluma nommeli waseThembezinhle uMnuz Trevor Nkosi , uthe bebenolwazi lokuthi icala lizoba khona izolo njengoba kwakubhalwe kanjalo kwi - website yoMthethosisekelo kodwa kwangenzeka lokho ngenxa yokuba matasa kwamajaji namanye amacala ."
+      },
+      {
+        "entity": "izolo",
+        "label": "DATE",
+        "sentence": "Isolezwe likhuluma nommeli waseThembezinhle uMnuz Trevor Nkosi , uthe bebenolwazi lokuthi icala lizoba khona izolo njengoba kwakubhalwe kanjalo kwi - website yoMthethosisekelo kodwa kwangenzeka lokho ngenxa yokuba matasa kwamajaji namanye amacala ."
+      },
+      {
+        "entity": "namhlanje",
+        "label": "DATE",
+        "sentence": "\" Icala belingekho ohlwini lwamacala namhlanje , kwakufakwe ukuthi lizoba khona namhlanje kwi - website yenkantolo kodwa kwabuye kwasuswa lokho ."
+      },
+      {
+        "entity": "namhlanje",
+        "label": "DATE",
+        "sentence": "\" Icala belingekho ohlwini lwamacala namhlanje , kwakufakwe ukuthi lizoba khona namhlanje kwi - website yenkantolo kodwa kwabuye kwasuswa lokho ."
+      },
+      {
+        "entity": "uVimbeni Shembe uThingolwenkosazana",
+        "label": "PER",
+        "sentence": "Umbango wasuka emuva kokukhothama kweNkosi uVimbeni Shembe uThingolwenkosazana ."
+      },
+      {
+        "entity": "yiMisebeyelanga",
+        "label": "PER",
+        "sentence": "Ummeli uMnuz Zwelabantu Buthelezi waba nobufakazi obuqinile bokuthi umholi ofanele yiMisebeyelanga ngoba wasebenzisa incwadi eyasayinwa wuThingolwenkosazana ."
+      }
+    ],
+    "only_xlmr_examples": [
+      {
+        "entity": "nabaseBuhleni",
+        "label": "ORG",
+        "sentence": "Leli cala liphakathi kwabaseThembezinhle nabaseBuhleni ."
+      },
+      {
+        "entity": "yaseMgungundlovu",
+        "label": "LOC",
+        "sentence": "Icala lasuka Nkantolo eNkulu eThekwini , laya kweNkulu yaseMgungundlovu , ladlulswa layiswa eNkantolo yokuDluliswa kwamaCala eBloemfontein ."
+      },
+      {
+        "entity": "14 May",
+        "label": "DATE",
+        "sentence": "Ngokwamaphepha abonwe yileli phephandaba , ayalela ukuba abamangalelwa bafake amaphepha aphikisayo mhla ka - 14 May bese zombili izinhlangothi zifike enkantolo ngomhla ka - 26 kuyo ephezulu , kuzoqulwa ."
+      },
+      {
+        "entity": "uGoodwill Zwelithini",
+        "label": "PER",
+        "sentence": "UMisuzulu ( 46 ) uyindodana yokuqala yeMbube uGoodwill Zwelithini neNdlovukazi ."
+      },
+      {
+        "entity": "uMisuzulu",
+        "label": "PER",
+        "sentence": "UDuduzane Zuma wothe iSilo uMisuzulu"
+      },
+      {
+        "entity": "yaseMgungundlovu",
+        "label": "LOC",
+        "sentence": "Idokodo lokuvelwa kwabo enkantolo yaseMgungundlovu lisagcinwe enkantolo ."
+      },
+      {
+        "entity": "12 Juni nonyaka",
+        "label": "DATE",
+        "sentence": "Incwadi yalesi sigungu , esayinwe mhlaka 12 Juni nonyaka , engamakhasi angu - 52 , iveze ukuthi isinqumo ngaleli cala ukuthi uNgcobo ulahlwa icala , ukuxoshwa yisona sodwa isigwebo esimfanele ngakho - ke bayamxosha kuMasipala waseThekwini ."
+      },
+      {
+        "entity": "kwaKhumalo",
+        "label": "PER",
+        "sentence": "ISolezwe NgoMgqibelo litholile ukuthi uZinhle usekhona kwaKhumalo ."
+      }
+    ]
+  }
+}

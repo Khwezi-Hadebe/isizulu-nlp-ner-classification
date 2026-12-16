@@ -52,27 +52,53 @@ class EntityError:
 
 @dataclass
 class ErrorSummary:
-    """Totals for one model's test predictions."""
+    """Totals for one model's test predictions.
 
-    gold_entities: int = 0
-    correct: int = 0
+    Gold entities are counted per (entity type, has attached prefix) group, because the mix
+    of types differs a lot between prefixed and bare names: most DATEs are bare ("izolo",
+    "14 May") while most LOCs are prefixed ("eThekwini"). Comparing prefixed with bare recall
+    only makes sense within one type.
+    """
+
+    gold_by_group: Counter[tuple[str, bool]] = field(default_factory=Counter)
+    correct_by_group: Counter[tuple[str, bool]] = field(default_factory=Counter)
     errors: list[EntityError] = field(default_factory=list)
-    gold_prefixed: int = 0
-    correct_prefixed: int = 0
+
+    @property
+    def gold_entities(self) -> int:
+        return sum(self.gold_by_group.values())
+
+    @property
+    def correct(self) -> int:
+        return sum(self.correct_by_group.values())
+
+    @property
+    def gold_prefixed(self) -> int:
+        return sum(n for (_, prefixed), n in self.gold_by_group.items() if prefixed)
 
     @property
     def counts(self) -> Counter[ErrorType]:
         return Counter(e.error_type for e in self.errors)
 
+    def recall(self, label: str | None = None, prefixed: bool | None = None) -> float:
+        """Exact-match recall, optionally restricted to one type and/or prefix status."""
+
+        def selected(group: tuple[str, bool]) -> bool:
+            return (label is None or group[0] == label) and (
+                prefixed is None or group[1] == prefixed
+            )
+
+        gold = sum(n for g, n in self.gold_by_group.items() if selected(g))
+        correct = sum(n for g, n in self.correct_by_group.items() if selected(g))
+        return correct / gold if gold else 0.0
+
     @property
     def recall_prefixed(self) -> float:
-        return self.correct_prefixed / self.gold_prefixed if self.gold_prefixed else 0.0
+        return self.recall(prefixed=True)
 
     @property
     def recall_bare(self) -> float:
-        bare_gold = self.gold_entities - self.gold_prefixed
-        bare_correct = self.correct - self.correct_prefixed
-        return bare_correct / bare_gold if bare_gold else 0.0
+        return self.recall(prefixed=False)
 
     def type_confusions(self) -> Counter[tuple[str, str]]:
         """(gold type, predicted type) pairs for errors where both spans exist."""
@@ -108,11 +134,9 @@ def analyse_sentence(index: int, example: NerExample, summary: ErrorSummary) -> 
 
     for gold in gold_spans:
         prefixed = has_attached_prefix(example.tokens[gold.start])
-        summary.gold_entities += 1
-        summary.gold_prefixed += prefixed
+        summary.gold_by_group[(gold.label, prefixed)] += 1
         if gold in exact:
-            summary.correct += 1
-            summary.correct_prefixed += prefixed
+            summary.correct_by_group[(gold.label, prefixed)] += 1
             continue
         error_type, matched = classify_gold_error(gold, pred_spans)
         summary.errors.append(
