@@ -32,8 +32,9 @@ def test_from_env_overrides_epochs_and_sample_cap(monkeypatch: pytest.MonkeyPatc
 def test_from_env_keeps_defaults_when_unset(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("EPOCHS", raising=False)
     monkeypatch.setenv("MAX_TRAIN_SAMPLES", "")
-    config = TrainConfig.from_env(Task.NER, "afroxlmr")
-    assert config.epochs == 3.0
+    assert TrainConfig.from_env(Task.NER, "afroxlmr").epochs == 3.0
+    config = TrainConfig.from_env(Task.TOPIC, "afroxlmr")
+    assert config.epochs == 10.0
     assert config.max_train_samples is None
 
 

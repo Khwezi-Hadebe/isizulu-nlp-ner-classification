@@ -31,6 +31,10 @@ MODELS: dict[str, str] = {
 }
 
 
+# SIB-200 has only 701 training sentences, so it needs more passes than MasakhaNER's 5,848.
+DEFAULT_EPOCHS: dict[Task, float] = {Task.NER: 3.0, Task.TOPIC: 10.0}
+
+
 def _env_path(name: str, default: Path) -> Path:
     value = os.environ.get(name)
     return Path(value).expanduser() if value else default
@@ -83,7 +87,7 @@ class TrainConfig:
     epochs: float = 3.0
     learning_rate: float = 5e-4  # LoRA trains few weights, so it tolerates a higher rate
     batch_size: int = 16
-    max_length: int = 128
+    max_length: int = 160  # longest test example is 141 sub-words; nothing is truncated
     lora_r: int = 16
     lora_alpha: int = 32
     lora_dropout: float = 0.1
@@ -101,11 +105,12 @@ class TrainConfig:
 
     @classmethod
     def from_env(cls, task: Task, model_key: str) -> TrainConfig:
-        """Build a config, letting EPOCHS and MAX_TRAIN_SAMPLES in the environment override."""
+        """Build a config with the task's default epochs, letting EPOCHS and MAX_TRAIN_SAMPLES
+        in the environment override."""
         config = cls(task=task, model_key=model_key)
         epochs = os.environ.get("EPOCHS", "").strip()
         return replace(
             config,
-            epochs=float(epochs) if epochs else config.epochs,
+            epochs=float(epochs) if epochs else DEFAULT_EPOCHS[task],
             max_train_samples=_env_int("MAX_TRAIN_SAMPLES", config.max_train_samples),
         )

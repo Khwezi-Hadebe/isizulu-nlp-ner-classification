@@ -6,7 +6,7 @@ export
 
 PY_SRC := src tests
 
-.PHONY: help setup info download profile test lint format clean
+.PHONY: help setup info download profile smoke train-topic train-ner train report test lint format clean
 
 help:  ## Show this help
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -23,6 +23,20 @@ download:  ## Download MasakhaNER 2.0 and SIB-200 (isiZulu) into data/raw
 
 profile:  ## Print split sizes, label balance and attached-prefix share
 	uv run isizulu-nlp profile
+
+smoke:  ## Tiny end-to-end run (64 sentences, 1 epoch) to check the pipeline works
+	ISIZULU_OUTPUT_DIR=outputs/smoke EPOCHS=1 MAX_TRAIN_SAMPLES=64 uv run isizulu-nlp train topic --models xlmr
+
+train-topic:  ## LoRA fine-tune both models on SIB-200 topics (minutes on CPU)
+	uv run isizulu-nlp train topic
+
+train-ner:  ## LoRA fine-tune both models on MasakhaNER 2.0 (about an hour each on a laptop CPU)
+	uv run isizulu-nlp train ner
+
+train: train-topic train-ner  ## Train everything
+
+report:  ## Collect metrics and error analysis into reports/
+	uv run isizulu-nlp report
 
 test:  ## Run the tests (no downloads needed)
 	uv run pytest

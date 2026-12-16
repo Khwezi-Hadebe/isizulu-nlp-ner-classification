@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Sequence
 
-from isizulu_nlp.config import MODELS, Paths
+from isizulu_nlp.config import MODELS, Paths, Task, TrainConfig
 
 
 def _cmd_info(_: argparse.Namespace) -> None:
@@ -42,6 +42,25 @@ def _cmd_profile(_: argparse.Namespace) -> None:
         print(f"  {split:<6} {sum(counts.values()):>4} sentences ({detail})")
 
 
+def _cmd_train(args: argparse.Namespace) -> None:
+    from isizulu_nlp.train import primary_metric, run_training
+
+    task = Task(args.task)
+    for model_key in args.models:
+        config = TrainConfig.from_env(task, model_key)
+        print(f"Training {task.value} with {config.model_id} (LoRA r={config.lora_r})")
+        summary = run_training(config, Paths())
+        metric = primary_metric(task)
+        print(f"  test {metric}: {summary['test'][metric]:.4f}")
+
+
+def _cmd_report(_: argparse.Namespace) -> None:
+    from isizulu_nlp.report import write_reports
+
+    for path in write_reports(Paths()):
+        print(f"Wrote {path}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="isizulu-nlp", description="isiZulu NER and topic classification with LoRA."
@@ -57,6 +76,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     profile = commands.add_parser("profile", help="Summarise the downloaded data")
     profile.set_defaults(func=_cmd_profile)
+
+    train = commands.add_parser("train", help="Fine-tune with LoRA and evaluate on test")
+    train.add_argument("task", choices=[t.value for t in Task])
+    train.add_argument(
+        "--models", nargs="+", choices=sorted(MODELS), default=list(MODELS), help="Models to train"
+    )
+    train.set_defaults(func=_cmd_train)
+
+    report = commands.add_parser("report", help="Write reports/results.json and results.md")
+    report.set_defaults(func=_cmd_report)
 
     return parser
 

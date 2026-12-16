@@ -8,7 +8,7 @@ I am a native isiZulu speaker, and most NLP tooling still treats my language as 
 
 - [x] Project skeleton, configuration and tooling
 - [x] Data download, parsing and profiling
-- [ ] LoRA training, evaluation and error analysis
+- [x] LoRA training, evaluation and error analysis
 - [ ] Prediction CLI and demo app
 - [ ] Results and write-up
 
@@ -30,12 +30,37 @@ MasakhaNER 2.0 (isiZulu)
 
 The last column is the reason this project exists. isiZulu writes prepositions, possessives and noun-class prefixes onto the word, so names appear as `uSibisi`, `neStellenbosch` ("and Stellenbosch"), `eThekwini` ("in Durban") or `kumaPSL`. About half of all entities start in the middle of a word like this.
 
+## Method
+
+```mermaid
+flowchart LR
+    A[MasakhaNER 2.0 zul<br/>CoNLL files] --> C[parse + validate<br/>data.py]
+    B[SIB-200 zul_Latn<br/>TSV files] --> C
+    C --> D[tokenise, align BIO labels<br/>to first sub-word]
+    D --> E1[AfroXLMR-base<br/>+ LoRA r=16]
+    D --> E2[XLM-R base<br/>+ LoRA r=16]
+    E1 --> F[best dev checkpoint<br/>scored once on test]
+    E2 --> F
+    F --> G[seqeval strict F1<br/>accuracy, macro F1]
+    F --> H[error analysis<br/>type, boundary, missed,<br/>spurious, prefixed vs bare]
+    G --> R[reports/results.json<br/>reports/results.md]
+    H --> R
+```
+
+- Both models get identical settings: LoRA on the attention query, key and value projections (r=16, alpha=32, dropout 0.1), learning rate 5e-4, batch size 16, 3 epochs for NER and 10 for topics (SIB-200 has only 701 training sentences). About 0.5% of the weights are trained.
+- The checkpoint with the best dev score is kept, and the test split is scored once with it.
+- NER is scored with seqeval in strict mode: an entity counts only if its type and both boundaries are right.
+- The error analysis puts every wrong entity in one bucket (type, boundary, both, missed, spurious) and splits recall by whether the name carries an attached prefix.
+
 ## Quick start
 
 ```bash
 make setup     # install Python 3.12 dependencies with uv, create .env
 make download  # fetch MasakhaNER 2.0 and SIB-200 (isiZulu)
 make profile   # summarise the data
+make smoke     # 1-minute end-to-end check on 64 sentences
+make train     # fine-tune both models on both tasks (about 3 hours on a laptop CPU)
+make report    # write reports/results.json and reports/results.md
 make test      # run the tests (no downloads needed)
 make lint      # ruff + mypy
 ```

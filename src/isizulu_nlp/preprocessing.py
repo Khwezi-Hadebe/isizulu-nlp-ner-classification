@@ -1,7 +1,8 @@
 """Turn word-level examples into model inputs.
 
 The tricky part for NER is that a tokenizer splits one isiZulu word into several sub-word
-pieces (for example `neStellenbosch` becomes `▁ne`, `Stell`, `en`, `bosch`). The label is put
+pieces (AfroXLMR turns `neStellenbosch` into `▁ne`, `S`, `tellen`, `bo`, `sch`, while
+`Stellenbosch` on its own is a single piece). The label is put
 on the first piece of each word and the rest are masked with -100, which the loss and the
 metrics both ignore. Predictions are later read back from those same first pieces.
 """

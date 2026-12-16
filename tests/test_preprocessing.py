@@ -7,8 +7,8 @@ from isizulu_nlp.preprocessing import (
     tokenize_ner_batch,
 )
 
-# <s> ne Stell en bosch </s> for the single word "neStellenbosch" plus "." as word 1.
-WORD_IDS = [None, 0, 0, 0, 0, 1, None]
+# <s> ▁ne S tellen bo sch . </s>: the word "neStellenbosch" plus "." as word 1.
+WORD_IDS = [None, 0, 0, 0, 0, 0, 1, None]
 
 
 def test_only_first_subword_of_each_word_is_labelled() -> None:
@@ -18,13 +18,14 @@ def test_only_first_subword_of_each_word_is_labelled() -> None:
         IGNORE_INDEX,
         IGNORE_INDEX,
         IGNORE_INDEX,
+        IGNORE_INDEX,
         0,
         IGNORE_INDEX,
     ]
 
 
 def test_first_subword_positions_match_labelled_positions() -> None:
-    assert first_subword_positions(WORD_IDS) == [1, 5]
+    assert first_subword_positions(WORD_IDS) == [1, 6]
 
 
 class FakeEncoding(dict[str, Any]):
