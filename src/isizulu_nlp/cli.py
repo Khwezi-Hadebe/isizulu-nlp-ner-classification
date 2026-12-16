@@ -17,6 +17,31 @@ def _cmd_info(_: argparse.Namespace) -> None:
         print(f"  {key:<10} {model_id}")
 
 
+def _cmd_download(args: argparse.Namespace) -> None:
+    from isizulu_nlp.download import download_all
+
+    downloaded = download_all(Paths(), force=args.force)
+    for path in downloaded:
+        print(f"Downloaded {path}")
+    if not downloaded:
+        print("All files already present (use --force to re-download).")
+
+
+def _cmd_profile(_: argparse.Namespace) -> None:
+    from isizulu_nlp.data import SPLITS, read_ner_split, read_topic_split
+    from isizulu_nlp.profile import format_ner_profile, profile_ner, profile_topics
+
+    paths = Paths()
+    print("MasakhaNER 2.0 (isiZulu)")
+    for split in SPLITS:
+        print("  " + format_ner_profile(split, profile_ner(read_ner_split(paths.ner_split(split)))))
+    print("SIB-200 (isiZulu)")
+    for split in SPLITS:
+        counts = profile_topics(read_topic_split(paths.topic_split(split)))
+        detail = ", ".join(f"{label} {n}" for label, n in sorted(counts.items()))
+        print(f"  {split:<6} {sum(counts.values()):>4} sentences ({detail})")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="isizulu-nlp", description="isiZulu NER and topic classification with LoRA."
@@ -25,6 +50,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     info = commands.add_parser("info", help="Show configured folders and models")
     info.set_defaults(func=_cmd_info)
+
+    download = commands.add_parser("download", help="Download MasakhaNER 2.0 and SIB-200 (zul)")
+    download.add_argument("--force", action="store_true", help="Re-download existing files")
+    download.set_defaults(func=_cmd_download)
+
+    profile = commands.add_parser("profile", help="Summarise the downloaded data")
+    profile.set_defaults(func=_cmd_profile)
 
     return parser
 
