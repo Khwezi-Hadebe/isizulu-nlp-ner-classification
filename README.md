@@ -9,7 +9,7 @@ I am a native isiZulu speaker, and most NLP tooling still treats my language as 
 - [x] Project skeleton, configuration and tooling
 - [x] Data download, parsing and profiling
 - [x] LoRA training, evaluation and error analysis
-- [ ] Prediction CLI and demo app
+- [x] Prediction CLI and demo app
 - [ ] Results and write-up
 
 ## Data
@@ -52,6 +52,16 @@ flowchart LR
 - NER is scored with seqeval in strict mode: an entity counts only if its type and both boundaries are right.
 - The error analysis puts every wrong entity in one bucket (type, boundary, both, missed, spurious) and splits recall by whether the name carries an attached prefix.
 
+## Demo app
+
+`make app` starts a Streamlit app with three tabs:
+
+- Try it: tag your own isiZulu sentence with either model. Entities are coloured by type and any attached prefix is shown in italics, so `neMamelodi Sundowns` reads as *ne* + Mamelodi Sundowns. The topic classifier's probabilities are shown underneath.
+- Results: F1 per entity type and recall on prefixed vs bare names for both models.
+- Errors: counts per error category and real examples from the test set.
+
+The Results and Errors tabs read the committed `reports/results.json`, so they work without training anything. The palette (cream, navy, orange) lives in `app/theme.py`.
+
 ## Quick start
 
 ```bash
@@ -61,6 +71,8 @@ make profile   # summarise the data
 make smoke     # 1-minute end-to-end check on 64 sentences
 make train     # fine-tune both models on both tasks (about 3 hours on a laptop CPU)
 make report    # write reports/results.json and reports/results.md
+make predict TEXT="UNomvula Dlamini uzalwe ngo-1994 eSoweto."   # tag a sentence
+make app       # Streamlit demo on http://localhost:8501
 make test      # run the tests (no downloads needed)
 make lint      # ruff + mypy
 ```

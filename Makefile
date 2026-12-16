@@ -4,9 +4,10 @@
 -include .env
 export
 
-PY_SRC := src tests
+PY_SRC := src tests app
+TEXT ?= UMongameli uCyril Ramaphosa uvakashele eThekwini ngoLwesibili.
 
-.PHONY: help setup info download profile smoke train-topic train-ner train report test lint format clean
+.PHONY: help setup info download profile smoke train-topic train-ner train report predict app test lint format clean
 
 help:  ## Show this help
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -37,6 +38,12 @@ train: train-topic train-ner  ## Train everything
 
 report:  ## Collect metrics and error analysis into reports/
 	uv run isizulu-nlp report
+
+predict:  ## Tag a sentence from the command line, e.g. make predict TEXT="..."
+	uv run isizulu-nlp predict "$(TEXT)"
+
+app:  ## Start the Streamlit demo on http://localhost:8501
+	uv run streamlit run app/streamlit_app.py $$(uv run python -m app.theme)
 
 test:  ## Run the tests (no downloads needed)
 	uv run pytest

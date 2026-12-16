@@ -55,7 +55,9 @@ class Paths:
     output_dir: Path = field(
         default_factory=lambda: _env_path("ISIZULU_OUTPUT_DIR", PROJECT_ROOT / "outputs")
     )
-    reports_dir: Path = field(default_factory=lambda: PROJECT_ROOT / "reports")
+    reports_dir: Path = field(
+        default_factory=lambda: _env_path("ISIZULU_REPORTS_DIR", PROJECT_ROOT / "reports")
+    )
 
     @property
     def raw_dir(self) -> Path:

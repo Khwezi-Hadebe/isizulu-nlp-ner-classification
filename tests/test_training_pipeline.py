@@ -40,11 +40,8 @@ def test_training_writes_adapter_metrics_and_predictions(tiny_env: Paths, task: 
         assert "macro_f1" in summary["test"]
 
 
-def test_report_collects_finished_runs(tiny_env: Paths, monkeypatch: pytest.MonkeyPatch) -> None:
-    from isizulu_nlp import report
-
+def test_report_collects_finished_runs(tiny_env: Paths) -> None:
     run_training(tiny_config(Task.NER), tiny_env)
-    monkeypatch.setattr(report, "MODELS", {"tiny": "unused"})
     results = collect_results(tiny_env)
     errors = results["ner"]["tiny"]["errors"]
     assert errors["gold_entities"] == 6  # PER+ORG, DATE, LOC, PER+ORG

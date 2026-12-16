@@ -19,6 +19,7 @@ dependencies = [
     "torch==2.15.0 ; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "numpy==1.26.4 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "pyarrow==20.0.0 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "streamlit==1.68.0",
 ]
 
 [project.scripts]
@@ -43,9 +44,13 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "N", "RUF"]
 
+[tool.ruff.lint.per-file-ignores]
+# The CSS block reads better with one rule per line than wrapped at 100 characters.
+"app/theme.py" = ["E501"]
+
 [tool.mypy]
 python_version = "3.12"
-files = ["src", "tests"]
+files = ["src", "tests", "app"]
 strict = true
 # transformers, peft, datasets and seqeval ship partial or no type hints.
 ignore_missing_imports = true
@@ -57,5 +62,6 @@ disallow_untyped_decorators = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"
 filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]

@@ -82,6 +82,7 @@ def tiny_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Paths:
     """Point the project at temporary folders holding mini datasets and a 'tiny' model."""
     monkeypatch.setenv("ISIZULU_DATA_DIR", str(tmp_path / "data"))
     monkeypatch.setenv("ISIZULU_OUTPUT_DIR", str(tmp_path / "outputs"))
+    monkeypatch.setenv("ISIZULU_REPORTS_DIR", str(tmp_path / "reports"))
     paths = Paths()
     words = _write_datasets(paths)
     model_dir = tmp_path / "tiny-model"

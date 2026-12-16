@@ -61,6 +61,23 @@ def _cmd_report(_: argparse.Namespace) -> None:
         print(f"Wrote {path}")
 
 
+def _cmd_predict(args: argparse.Namespace) -> None:
+    from isizulu_nlp.predict import NerTagger, TopicClassifier, adapter_dir
+
+    paths = Paths()
+    entities = NerTagger(adapter_dir(paths, Task.NER, args.model)).entities(args.text)
+    print(f"Entities ({args.model}):")
+    for entity in entities:
+        prefix = f"  (attached prefix '{entity.prefix}')" if entity.prefix else ""
+        print(f"  {entity.label:<5} {entity.text}{prefix}")
+    if not entities:
+        print("  none found")
+    topic_dir = adapter_dir(paths, Task.TOPIC, args.model)
+    if topic_dir.exists():
+        topic = TopicClassifier(topic_dir).classify(args.text)
+        print(f"Topic: {topic.label} ({topic.probabilities[topic.label]:.0%})")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="isizulu-nlp", description="isiZulu NER and topic classification with LoRA."
@@ -83,6 +100,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--models", nargs="+", choices=sorted(MODELS), default=list(MODELS), help="Models to train"
     )
     train.set_defaults(func=_cmd_train)
+
+    predict = commands.add_parser("predict", help="Tag entities and topic in isiZulu text")
+    predict.add_argument("text", help="isiZulu text, in quotes")
+    predict.add_argument("--model", choices=sorted(MODELS), default="afroxlmr")
+    predict.set_defaults(func=_cmd_predict)
 
     report = commands.add_parser("report", help="Write reports/results.json and results.md")
     report.set_defaults(func=_cmd_report)
